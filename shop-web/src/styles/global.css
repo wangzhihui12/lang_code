@@ -1,0 +1,119 @@
+:root {
+  --brand-primary: #4f46e5;
+  --brand-primary-light: #6366f1;
+  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+  --page-bg: #f4f5fb;
+  --card-radius: 14px;
+  --text-main: #1f2430;
+  --text-muted: #8b90a0;
+
+  /* 覆盖 Element Plus 主色 */
+  --el-color-primary: #4f46e5;
+  --el-color-primary-light-3: #7c76ee;
+  --el-color-primary-light-5: #9a96f2;
+  --el-color-primary-light-7: #c0bef7;
+  --el-color-primary-light-8: #d3d1fa;
+  --el-color-primary-light-9: #e9e8fc;
+  --el-color-primary-dark-2: #3f37c9;
+  --el-border-radius-base: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3d5e0;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9bccb;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 通用页面卡片 */
+.page-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 24px rgba(31, 36, 48, 0.06);
+  padding: 20px 22px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12.5px;
+}
+
+/* 路由切换动画 */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.22s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}

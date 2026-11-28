@@ -1,0 +1,46 @@
+# ============================================================
+# 商城后台 · 智能客服系统 后端依赖
+# 安装：uv pip install -r requirements.txt
+# 说明：建议用 Python 3.11 / 3.12（见开发步骤.md），避免 3.13 下部分库兼容问题
+# ============================================================
+
+# ---------- Web 框架 ----------
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9        # 解析 OAuth2PasswordRequestForm 表单
+pydantic>=2.7
+pydantic-settings>=2.3         # 从 .env 读取配置
+
+# ---------- 数据库（异步） ----------
+sqlalchemy[asyncio]>=2.0,<2.1
+asyncpg>=0.29                  # SQLAlchemy 异步驱动 postgresql+asyncpg
+psycopg[binary,pool]>=3.1      # LangGraph checkpointer / PGVector 使用 postgresql+psycopg
+greenlet>=3.0                  # SQLAlchemy 异步所需
+
+# ---------- 认证 ----------
+python-jose[cryptography]>=3.3  # 签发/校验 JWT
+passlib[bcrypt]==1.7.4          # 密码哈希（与 SQL 脚本里 pgcrypto 生成的 bcrypt 兼容）
+bcrypt==4.0.1                   # 固定 4.0.1，避免 passlib 1.7.4 与 bcrypt 4.1+ 的兼容问题
+
+# ---------- LangChain / LangGraph / RAG ----------
+langchain>=0.3
+langchain-text-splitters>=0.3   # RecursiveCharacterTextSplitter 文本切分
+langchain-openai>=0.2           # ChatOpenAI（DeepSeek 兼容 OpenAI 协议，可用它接入）
+langchain-deepseek>=0.1         # ChatDeepSeek（llm_factory 直接使用）
+langgraph>=0.2
+langgraph-checkpoint-postgres>=2.0  # AsyncPostgresSaver 会话记忆
+pgvector>=0.3                   # PGVector 向量库
+
+# ---------- 知识库文档解析 ----------
+pypdf>=4.2                      # 解析 PDF 文本
+python-docx>=1.1                # 解析 DOCX 文本
+
+# ---------- 知识库文档解析 ----------
+pypdf>=4.2                     # 解析上传的 PDF
+python-docx>=1.1               # 解析上传的 DOCX
+
+# ---------- 本地 embedding（BGE-M3，dense 检索用；体积较大） ----------
+sentence-transformers>=3.0     # 加载 BGE-M3 做本地推理（会一并安装 torch）
+langchain-huggingface>=0.1     # LangChain 的 HuggingFaceEmbeddings 封装
+jieba>=0.42                    # 中文分词，用于回填 search_vector(tsvector)
+singleton-decorator>=1.0.0     # @singleton 单例装饰器（user_history_namager 使用）
